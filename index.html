@@ -1,0 +1,437 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vocaberry — English Learning</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--blue:#3478f6;--navy:#18345d;--pale:#eef5ff;--text:#24334b;--muted:#78869c;--white:#fff}
+body{font-family:Arial,sans-serif;background:#f5f8ff;color:var(--text)}
+header{background:linear-gradient(130deg,#2467e8,#65a6ff);color:white;padding:25px 20px 30px;border-radius:0 0 28px 28px}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:1000px;margin:auto}
+.logo{font-size:25px;font-weight:800;letter-spacing:-1px}
+.logo span{color:#ffe28a}
+.hero{max-width:1000px;margin:30px auto 0}
+.hero h1{font-size:30px;line-height:1.2;margin-bottom:10px}
+.hero p{opacity:.9;line-height:1.6}
+.search{margin-top:20px;width:100%;padding:15px 17px;border:0;border-radius:14px;font-size:15px;outline:none}
+nav{display:flex;gap:8px;overflow:auto;padding:16px;max-width:1040px;margin:auto}
+nav button{border:0;background:white;color:#62738e;padding:11px 16px;border-radius:12px;white-space:nowrap;font-weight:700}
+nav button.active{background:var(--blue);color:white}
+main{max-width:1000px;margin:0 auto;padding:5px 16px 50px}
+.section{display:none}.section.active{display:block}
+.heading{margin:15px 0 18px}
+.heading h2{font-size:23px;color:var(--navy);margin-bottom:6px}
+.heading p{font-size:14px;color:var(--muted);line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 24px}
+.stat,.panel,.word,.grammar,.flash{background:white;border-radius:17px;padding:17px;box-shadow:0 4px 18px #203c6810}
+.stat strong{display:block;font-size:24px;color:var(--blue);margin-bottom:5px}
+.stat small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:13px}
+.word{position:relative}
+.word h3{font-size:21px;color:var(--navy);margin-bottom:7px}
+.word .meaning{color:var(--blue);font-weight:700;margin-bottom:10px}
+.word p{font-size:13px;color:var(--muted);line-height:1.5}
+.actions{display:flex;gap:8px;margin-top:14px}
+.small{border:0;border-radius:9px;padding:9px 11px;background:var(--pale);color:var(--blue);font-weight:700}
+.small:hover{background:#dceaff}
+.category{font-size:11px;color:#8291a8;margin-bottom:9px;text-transform:uppercase;letter-spacing:1px}
+select{padding:11px;border:1px solid #e0e8f4;border-radius:10px;background:white;color:var(--text);margin-bottom:15px}
+.grammar{margin-bottom:12px}
+.grammar h3{color:var(--navy);margin-bottom:9px}
+.grammar p{font-size:14px;line-height:1.7;margin:6px 0;color:#53647d}
+.formula{background:#eef5ff;padding:12px;border-radius:10px;color:#2467d8;font-weight:700;margin:10px 0;font-size:14px}
+.flash{max-width:500px;margin:20px auto;text-align:center;padding:35px 20px;min-height:220px;display:flex;flex-direction:column;justify-content:center}
+.flash h2{font-size:32px;color:var(--navy);margin:15px}
+.flash p{color:var(--muted)}
+.bigbtn{border:0;background:var(--blue);color:white;padding:13px 20px;border-radius:12px;font-weight:700;margin:8px 4px}
+.question{font-size:19px;font-weight:700;line-height:1.5;margin:15px 0}
+.option{display:block;width:100%;text-align:left;border:1px solid #e1e9f5;background:white;padding:14px;border-radius:12px;margin:9px 0;color:var(--text);font-size:15px}
+.option:hover{border-color:var(--blue);background:var(--pale)}
+.feedback{margin:12px 0;font-weight:700;min-height:22px}
+.empty{padding:25px;text-align:center;color:var(--muted)}
+footer{text-align:center;color:#9aa7b9;font-size:12px;padding:25px}
+@media(max-width:550px){.hero h1{font-size:26px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:20px}.grid{grid-template-columns:1fr 1fr}.word{padding:13px}.word h3{font-size:18px}}
+@media(max-width:370px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="logo">voca<span>berry</span> 🍓</div><div>ENGLISH LEARNING</div></div>
+ <div class="hero">
+  <h1>Belajar English, sedikit demi sedikit.</h1>
+  <p>Bangun kemampuan bahasa Inggrismu mulai dari kosakata, grammar, sampai percakapan sehari-hari.</p>
+  <input class="search" id="search" placeholder="🔎 Cari kosakata bahasa Inggris...">
+ </div>
+</header>
+<nav>
+ <button class="active" data-tab="home">Home</button>
+ <button data-tab="vocab">Vocabulary</button>
+ <button data-tab="grammar">Grammar</button>
+ <button data-tab="quiz">Quiz</button>
+ <button data-tab="flash">Flashcards</button>
+ <button data-tab="favorite">Favorit</button>
+ <button data-tab="practice">Speaking</button>
+</nav>
+<main>
+<section class="section active" id="home">
+ <div class="heading"><h2>Welcome to Vocaberry! 🍓</h2><p>Mulai perjalanan belajar bahasa Inggrismu hari ini.</p></div>
+ <div class="stats">
+  <div class="stat"><strong id="totalWords">0</strong><small>Vocabulary</small></div>
+  <div class="stat"><strong id="learnedCount">0</strong><small>Sudah dipelajari</small></div>
+  <div class="stat"><strong id="favoriteCount">0</strong><small>Favorit</small></div>
+ </div>
+ <div class="panel">
+  <h3 style="margin-bottom:10px">✨ Tips belajar</h3>
+  <p style="color:#718098;line-height:1.7;font-size:14px">Pelajari 5–10 kata baru setiap hari. Dengarkan cara pengucapannya, baca contoh kalimat, lalu coba gunakan kata tersebut dalam percakapan.</p>
+  <button class="bigbtn" onclick="showTab('vocab')">Mulai belajar</button>
+ </div>
+</section>
+
+<section class="section" id="vocab">
+ <div class="heading"><h2>Vocabulary</h2><p>Kumpulan kosakata bahasa Inggris dan artinya.</p></div>
+ <select id="categoryFilter" onchange="renderWords()"><option value="all">Semua kategori</option></select>
+ <div class="grid" id="wordList"></div>
+</section>
+
+<section class="section" id="grammar">
+ <div class="heading"><h2>English Grammar</h2><p>Pelajari tata bahasa Inggris dengan penjelasan bahasa Indonesia.</p></div>
+ <div id="grammarList"></div>
+</section>
+
+<section class="section" id="quiz">
+ <div class="heading"><h2>Vocabulary Quiz</h2><p>Uji pemahaman kosakata bahasa Inggrismu.</p></div>
+ <div class="panel">
+  <div id="quizProgress" style="color:#8291a8;font-size:13px">Siap untuk latihan?</div>
+  <div class="question" id="question">Tekan tombol mulai untuk mendapatkan soal.</div>
+  <div id="options"></div>
+  <div class="feedback" id="feedback"></div>
+  <button class="bigbtn" id="nextBtn" onclick="nextQuestion()">Mulai Quiz</button>
+  <p id="score" style="margin-top:12px;color:#718098"></p>
+ </div>
+</section>
+
+<section class="section" id="flash">
+ <div class="heading"><h2>Flashcards</h2><p>Ingat kosakata dengan kartu belajar.</p></div>
+ <div class="flash">
+  <div id="flashLabel" class="category">ENGLISH WORD</div>
+  <h2 id="flashWord">Hello</h2>
+  <p id="flashMeaning">Tekan tombol untuk melihat arti.</p>
+  <div><button class="bigbtn" onclick="flipCard()">Lihat arti</button><button class="bigbtn" onclick="nextCard()">Berikutnya →</button></div>
+  <button class="small" onclick="speak(currentCard().word)">🔊 Dengarkan</button>
+ </div>
+</section>
+
+<section class="section" id="favorite">
+ <div class="heading"><h2>Favorit ❤️</h2><p>Kosakata yang kamu simpan.</p></div>
+ <div class="grid" id="favoriteList"></div>
+</section>
+
+<section class="section" id="practice">
+ <div class="heading"><h2>Speaking Practice 🎤</h2><p>Latihan pengucapan bahasa Inggris.</p></div>
+ <div class="panel">
+  <div class="category">SAY THIS SENTENCE</div>
+  <h2 id="speakSentence" style="line-height:1.5;margin:12px 0">Hello, how are you today?</h2>
+  <p style="color:#718098;line-height:1.6">Dengarkan kalimatnya, lalu coba ucapkan dengan suaramu sendiri.</p>
+  <button class="bigbtn" onclick="speak(document.getElementById('speakSentence').textContent)">🔊 Dengarkan</button>
+  <button class="bigbtn" onclick="nextSentence()">Kalimat berikutnya</button>
+ </div>
+</section>
+</main>
+<footer>Vocaberry 🍓 — Learn something new every day.</footer>
+
+<script>
+const raw = `
+hello|halo|Daily
+goodbye|selamat tinggal|Daily
+please|tolong|Daily
+thank you|terima kasih|Daily
+sorry|maaf|Daily
+yes|ya|Daily
+no|tidak|Daily
+maybe|mungkin|Daily
+always|selalu|Daily
+never|tidak pernah|Daily
+sometimes|kadang-kadang|Daily
+usually|biasanya|Daily
+morning|pagi|Time
+afternoon|siang|Time
+evening|sore|Time
+night|malam|Time
+today|hari ini|Time
+tomorrow|besok|Time
+yesterday|kemarin|Time
+week|minggu|Time
+month|bulan|Time
+year|tahun|Time
+minute|menit|Time
+hour|jam|Time
+family|keluarga|Family
+mother|ibu|Family
+father|ayah|Family
+parents|orang tua|Family
+sister|saudara perempuan|Family
+brother|saudara laki-laki|Family
+grandmother|nenek|Family
+grandfather|kakek|Family
+daughter|anak perempuan|Family
+son|anak laki-laki|Family
+friend|teman|People
+teacher|guru|People
+student|murid|People
+doctor|dokter|People
+nurse|perawat|People
+people|orang-orang|People
+person|orang|People
+child|anak|People
+woman|wanita|People
+man|pria|People
+house|rumah|Home
+bedroom|kamar tidur|Home
+kitchen|dapur|Home
+bathroom|kamar mandi|Home
+door|pintu|Home
+window|jendela|Home
+table|meja|Home
+chair|kursi|Home
+bed|tempat tidur|Home
+lamp|lampu|Home
+water|air|Food
+rice|nasi|Food
+bread|roti|Food
+egg|telur|Food
+chicken|ayam|Food
+meat|daging|Food
+vegetable|sayuran|Food
+fruit|buah|Food
+apple|apel|Food
+banana|pisang|Food
+milk|susu|Food
+coffee|kopi|Food
+tea|teh|Food
+sugar|gula|Food
+salt|garam|Food
+school|sekolah|Education
+book|buku|Education
+notebook|buku catatan|Education
+pen|pulpen|Education
+pencil|pensil|Education
+paper|kertas|Education
+lesson|pelajaran|Education
+language|bahasa|Education
+question|pertanyaan|Education
+answer|jawaban|Education
+learn|belajar|Verbs
+study|mempelajari|Verbs
+read|membaca|Verbs
+write|menulis|Verbs
+speak|berbicara|Verbs
+listen|mendengarkan|Verbs
+watch|menonton|Verbs
+see|melihat|Verbs
+hear|mendengar|Verbs
+understand|memahami|Verbs
+remember|mengingat|Verbs
+forget|melupakan|Verbs
+think|berpikir|Verbs
+know|mengetahui|Verbs
+believe|percaya|Verbs
+want|ingin|Verbs
+need|membutuhkan|Verbs
+like|menyukai|Verbs
+love|mencintai|Verbs
+enjoy|menikmati|Verbs
+go|pergi|Verbs
+come|datang|Verbs
+walk|berjalan|Verbs
+run|berlari|Verbs
+eat|makan|Verbs
+drink|minum|Verbs
+sleep|tidur|Verbs
+wake|bangun|Verbs
+work|bekerja|Verbs
+play|bermain|Verbs
+make|membuat|Verbs
+create|menciptakan|Verbs
+help|membantu|Verbs
+give|memberi|Verbs
+take|mengambil|Verbs
+bring|membawa|Verbs
+buy|membeli|Verbs
+sell|menjual|Verbs
+open|membuka|Verbs
+close|menutup|Verbs
+start|memulai|Verbs
+finish|menyelesaikan|Verbs
+beautiful|cantik atau indah|Adjectives
+handsome|tampan|Adjectives
+happy|bahagia|Adjectives
+sad|sedih|Adjectives
+angry|marah|Adjectives
+afraid|takut|Adjectives
+kind|baik hati|Adjectives
+friendly|ramah|Adjectives
+shy|pemalu|Adjectives
+brave|berani|Adjectives
+smart|pintar|Adjectives
+clever|cerdas|Adjectives
+easy|mudah|Adjectives
+difficult|sulit|Adjectives
+important|penting|Adjectives
+interesting|menarik|Adjectives
+boring|membosankan|Adjectives
+tired|lelah|Adjectives
+hungry|lapar|Adjectives
+thirsty|haus|Adjectives
+big|besar|Adjectives
+small|kecil|Adjectives
+long|panjang|Adjectives
+short|pendek|Adjectives
+fast|cepat|Adjectives
+slow|lambat|Adjectives
+new|baru|Adjectives
+old|tua atau lama|Adjectives
+young|muda|Adjectives
+strong|kuat|Adjectives
+weak|lemah|Adjectives
+hot|panas|Adjectives
+cold|dingin|Adjectives
+warm|hangat|Adjectives
+cool|sejuk|Adjectives
+clean|bersih|Adjectives
+dirty|kotor|Adjectives
+bright|terang|Adjectives
+dark|gelap|Adjectives
+quiet|tenang|Adjectives
+noisy|berisik|Adjectives
+city|kota|Places
+village|desa|Places
+country|negara|Places
+street|jalan|Places
+market|pasar|Places
+shop|toko|Places
+hospital|rumah sakit|Places
+library|perpustakaan|Places
+restaurant|restoran|Places
+airport|bandara|Places
+station|stasiun|Places
+beach|pantai|Nature
+mountain|gunung|Nature
+river|sungai|Nature
+forest|hutan|Nature
+tree|pohon|Nature
+flower|bunga|Nature
+sky|langit|Nature
+cloud|awan|Nature
+rain|hujan|Nature
+sun|matahari|Nature
+moon|bulan|Nature
+star|bintang|Nature
+wind|angin|Nature
+weather|cuaca|Nature
+computer|komputer|Technology
+phone|telepon|Technology
+screen|layar|Technology
+keyboard|papan ketik|Technology
+internet|internet|Technology
+website|situs web|Technology
+message|pesan|Technology
+photo|foto|Technology
+music|musik|Hobbies
+song|lagu|Hobbies
+guitar|gitar|Hobbies
+movie|film|Hobbies
+game|permainan|Hobbies
+drawing|menggambar|Hobbies
+painting|melukis|Hobbies
+reading|membaca|Hobbies
+`;
+
+const words=raw.trim().split("\n").map(line=>{
+ const [word,meaning,category]=line.split("|");
+ return {word,meaning,category};
+});
+let favorites=JSON.parse(localStorage.getItem("vbFav")||"[]");
+let learned=JSON.parse(localStorage.getItem("vbLearn")||"[]");
+let current=0,cardIndex=0,showMeaning=false,quizItems=[],quizIndex=0,points=0;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("vbFav",JSON.stringify(favorites));localStorage.setItem("vbLearn",JSON.stringify(learned));updateStats()}
+function updateStats(){$("totalWords").textContent=words.length;$("learnedCount").textContent=learned.length;$("favoriteCount").textContent=favorites.length}
+function showTab(tab){
+ document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+ $(tab).classList.add("active");
+ if(tab==="favorite")renderFavorites();
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+function speak(text){
+ if(!("speechSynthesis" in window)){alert("Browser kamu belum mendukung fitur audio.");return}
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=.85;speechSynthesis.speak(u);
+}
+function renderWords(){
+ const q=$("search").value.toLowerCase();
+ const cat=$("categoryFilter").value;
+ const filtered=words.filter(w=>(w.word.includes(q)||w.meaning.toLowerCase().includes(q))&&(cat==="all"||w.category===cat));
+ $("wordList").innerHTML=filtered.map(w=>wordCard(w)).join("")||'<div class="empty">Kosakata tidak ditemukan.</div>';
+}
+function wordCard(w){
+ const fav=favorites.includes(w.word);
+ return `<article class="word"><div class="category">${w.category}</div><h3>${w.word}</h3><div class="meaning">${w.meaning}</div><p>Contoh: I use the word "${w.word}" in my daily life.</p><div class="actions"><button class="small" onclick="speak('${w.word}')">🔊 Audio</button><button class="small" onclick="toggleFav('${w.word}')">${fav?"❤️":"♡"} Favorit</button><button class="small" onclick="markLearned('${w.word}')">✓</button></div></article>`;
+}
+function renderFavorites(){
+ const list=words.filter(w=>favorites.includes(w.word));
+ $("favoriteList").innerHTML=list.map(w=>wordCard(w)).join("")||'<div class="empty">Belum ada kosakata favorit.</div>';
+}
+function toggleFav(word){favorites=favorites.includes(word)?favorites.filter(x=>x!==word):[...favorites,word];save();renderWords();renderFavorites()}
+function markLearned(word){if(!learned.includes(word))learned.push(word);save()}
+$("search").addEventListener("input",renderWords);
+const cats=[...new Set(words.map(w=>w.category))];
+cats.forEach(c=>$("categoryFilter").add(new Option(c,c)));
+function currentCard(){return words[cardIndex%words.length]}
+function flipCard(){showMeaning=!showMeaning;$("flashMeaning").textContent=showMeaning?currentCard().meaning:"Coba tebak artinya terlebih dahulu."}
+function nextCard(){cardIndex=(cardIndex+1)%words.length;showMeaning=false;$("flashWord").textContent=currentCard().word;$("flashLabel").textContent=currentCard().category;$("flashMeaning").textContent="Coba tebak artinya terlebih dahulu."}
+function startQuiz(){
+ quizItems=[...words].sort(()=>Math.random()-.5).slice(0,20);
+ quizIndex=0;points=0;showQuestion();
+}
+function showQuestion(){
+ const w=quizItems[quizIndex];
+ $("quizProgress").textContent=`Soal ${quizIndex+1} dari ${quizItems.length}`;
+ $("question").textContent=`Apa arti kata "${w.word}"?`;
+ const wrong=words.filter(x=>x.word!==w.word).sort(()=>Math.random()-.5).slice(0,3).map(x=>x.meaning);
+ const opts=[w.meaning,...wrong].sort(()=>Math.random()-.5);
+ $("options").innerHTML=opts.map(o=>`<button class="option" onclick="answer('${o.replace(/'/g,"\\'")}','${w.meaning.replace(/'/g,"\\'")}')">${o}</button>`).join("");
+ $("feedback").textContent="";$("nextBtn").style.display="none";
+}
+function answer(choice,correct){
+ document.querySelectorAll(".option").forEach(b=>b.disabled=true);
+ if(choice===correct){points++;$("feedback").textContent="🎉 Benar! Bagus sekali.";$("feedback").style.color="#168b62"}
+ else{$("feedback").textContent="Belum tepat. Jawaban: "+correct;$("feedback").style.color="#d26a54"}
+ $("score").textContent="Skor sementara: "+points;
+ $("nextBtn").style.display="inline-block";$("nextBtn").textContent=quizIndex===quizItems.length-1?"Lihat hasil":"Soal berikutnya";
+}
+function nextQuestion(){
+ if(quizItems.length===0){startQuiz();return}
+ if(quizIndex>=quizItems.length-1){$("question").textContent=`Selesai! Skormu ${points} dari ${quizItems.length}.`; $("options").innerHTML="";$("feedback").textContent="Terus berlatih ya!";$("nextBtn").textContent="Ulangi Quiz";$("nextBtn").onclick=startQuiz;return}
+ quizIndex++;$("nextBtn").onclick=nextQuestion;showQuestion();
+}
+const tenses=[
+["Simple Present","Kebiasaan, fakta, dan rutinitas.","Subject + V1(s/es)","She studies English every day.","Dia belajar bahasa Inggris setiap hari."],
+["Present Continuous","Kegiatan yang sedang berlangsung sekarang.","Subject + am/is/are + V-ing","I am reading a book.","Aku sedang membaca buku."],
+["Present Perfect","Pengalaman atau kegiatan yang sudah terjadi dan masih berkaitan dengan sekarang.","Subject + have/has + V3","She has finished her homework.","Dia sudah menyelesaikan PR-nya."],
+["Present Perfect Continuous","Kegiatan yang dimulai sebelumnya dan masih berlangsung.","Subject + have/has been + V-ing","I have been studying for two hours.","Aku sudah belajar selama dua jam."],
+["Simple Past","Kejadian yang selesai di masa lalu.","Subject + V2","They visited Bali yesterday.","Mereka mengunjungi Bali kemarin."],
+["Past Continuous","Kegiatan yang sedang berlangsung pada waktu tertentu di masa lalu.","Subject + was/were + V-ing","I was sleeping at 9 PM.","Aku sedang tidur pukul 9 malam."],
+["Past Perfect","Kejadian yang selesai sebelum kejadian lain di masa lalu.","Subject + had + V3","She had left before I arrived.","Dia sudah pergi sebelum aku tiba."],
+["Past Perfect Continuous","Kegiatan yang telah berlangsung selama periode sebelum kejadian masa lalu.","Subject + had been + V-ing","He had been waiting for an hour.","Dia telah menunggu selama satu jam."],
+["Simple Future","Rencana, prediksi, atau kejadian masa depan.","Subject + will + V1","I will call you tomorrow.","Aku akan meneleponmu besok."],
+["Future Continuous","Kegiatan yang akan sedang berlangsung pada waktu tertentu di masa depan.","Subject + will be + V-ing","I will be working at noon.","Aku akan sedang bekerja pada siang hari."],
+["Future Perfect","Kegiatan yang akan sudah selesai sebelum waktu tertentu.","Subject + will have + V3","She will have arrived by noon.","Dia akan sudah tiba sebelum siang."],
+["Future Perfect Continuous","Kegiatan yang akan telah berlangsung selama durasi tertentu di masa depan.","Subject + will have been + V-ing","By June, I will have been studying here for a year.","Pada Juni, aku akan sudah belajar di sini selama setahun."],
+["Simple Past Future","Rencana masa depan dilihat dari sudut pandang masa lalu.","Subject + would + V1","He said he would come.","Dia berkata bahwa dia akan datang."],
+["Past Future Continuous","Kegiatan yang akan sedang berlangsung menurut sudut pandang masa lalu.","Subject + would be + V-ing","She said she would be studying.","Dia berkata bahwa dia akan sedang belajar."],
+["Past Future Perfect","Kegiatan yang akan sudah selesai menurut sudut pandang masa lalu.","Subject + would have + V3","I thought he would have finished.","Aku pikir dia akan sudah selesai."],
+["Past Future Perfect Continuous","Durasi kegi
